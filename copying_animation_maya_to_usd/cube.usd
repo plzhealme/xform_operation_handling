@@ -1,0 +1,14 @@
+#usda 1.0
+(
+    subLayers = [
+        @/home/megatron/Desktop/work/0910/xform_operation_handling/copying_animation_maya_to_usd/cube_animation.usd@
+    ]
+)
+
+def Xform "root"
+{
+    def Cube "pCube1"
+    {        
+    }
+}
+
