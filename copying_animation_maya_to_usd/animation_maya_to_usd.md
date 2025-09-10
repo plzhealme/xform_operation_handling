@@ -1,8 +1,8 @@
 # 1. setup
 
-1. create Cube in Maya.
-2. copy Cube mesh to USD Prim
-3. Add sublayer (sublayer is empty)
+1. 마야에 큐브를 생성합니다.
+2. `/root/pCube1` 프림에 큐브를 복사합니다.
+3. `cube_animation.usd` 서브레이어를 생성하여 `root layer`에 추가합니다
 
 ## cube.usd (root layer)
 ```
@@ -29,17 +29,17 @@ def Xform "root"
 
 
 # 2. animating Cube in Maya
-1. animation the cube at random.
-    - It also randomly modifies pivots.
+1. 마야의 큐브를 랜덤하게 애니메이션 합니다.
+    - pivot도 임의로 움직였습니다.
     >![animation cube](src/cube_animation.gif)
-2. set edit sub layer
+2. `edit layer`를 `cube_animation.usd`로 선택합니다.
     >![animation cube](src/sublayer_setup.png)
-3. execute `main.py` script
-    - the order of opersions is important
+3. `main.py` 스크립트 파일을 실행합니다.
+    - 이 예제에서는 `xformOpOrder`의 순서가 중요합니다.
     ```
     uniform token[] xformOpOrder = [
         "xformOp:translate", "xformOp:translate:rotatePivot", "xformOp:rotateXYZ", "!invert!xformOp:translate:rotatePivot", "xformOp:translate:scalePivotTranslate", 
         "xformOp:translate:scalePivot", "xformOp:scale", "!invert!xformOp:translate:scalePivot"
     ]
     ```
-    - You can check the result in the file `cube_animation.usd`.
+    - 애니메이션의 결과는 `cube_animation.usd`레이어에서 확인 할 수 있습니다.

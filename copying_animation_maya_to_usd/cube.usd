@@ -3,6 +3,9 @@
     subLayers = [
         @/home/megatron/Desktop/work/0910/xform_operation_handling/copying_animation_maya_to_usd/cube_animation.usd@
     ]
+    startTimeCode = 1001
+    endTimeCode = 1100
+    framesPerSecond = 24
 )
 
 def Xform "root"
